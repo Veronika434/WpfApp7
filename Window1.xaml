@@ -1,0 +1,125 @@
+﻿<Window x:Class="WpfApp7.Window1"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp7"
+        mc:Ignorable="d"
+        Title="Поликлиника - Главное окно"
+        Height="1024" Width="600"
+        Background="{DynamicResource WindowBackgroundBrush}">
+
+    <Grid>
+       
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,10,0">
+            <TextBlock Text="Тема: " FontWeight="Bold" VerticalAlignment="Center"
+                      Foreground="{DynamicResource TextForegroundBrush}"/>
+            <ComboBox x:Name="ThemeSelector" Width="120" Margin="5,0,0,0"
+                     SelectedIndex="0"
+             SelectionChanged="ThemeSelector_SelectionChanged">
+                <ComboBoxItem Content="Светлая"/>
+                <ComboBoxItem Content="Тёмная"/>
+            </ComboBox>
+        </StackPanel>
+
+        
+        <TabControl Margin="0,40,0,0" Background="{DynamicResource WindowBackgroundBrush}">
+            
+            <TabItem Header="Пациенты">
+                <Grid Margin="10" Background="{DynamicResource WindowBackgroundBrush}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10"
+                Background="{DynamicResource WindowBackgroundBrush}">
+                        <Button Content="Добавить"
+                        Background="{DynamicResource ButtonBackgroundBrush}"
+                Foreground="{DynamicResource TextForegroundBrush}"
+                Width="100" Margin="0,0,5,0" Click="BtnAdd_Click"/>
+                        <Button Content="Редактировать"
+                Background="{DynamicResource ButtonBackgroundBrush}"
+                Foreground="{DynamicResource TextForegroundBrush}"
+                Width="100" Margin="0,0,5,0" Click="BtnEdit_Click"/>
+                        <Button Content="Удалить"
+                Background="{DynamicResource ButtonBackgroundBrush}"
+                Foreground="{DynamicResource TextForegroundBrush}"
+                Width="100" Margin="0,0,5,0" Click="BtnDelete_Click"/>
+                        <Button Content="Обновить"
+                Background="{DynamicResource ButtonBackgroundBrush}"
+                Foreground="{DynamicResource TextForegroundBrush}"
+                Width="100" Click="BtnRefresh_Click"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="DgPatients" 
+                              Grid.Row="1"
+                              AutoGenerateColumns="False"
+                              CanUserAddRows="False"
+                              SelectionMode="Single"
+                              Background="{DynamicResource DataGridBackgroundBrush}"
+                              Foreground="{DynamicResource TextForegroundBrush}"
+                              ColumnHeaderStyle="{DynamicResource DataGridColumnHeaderStyle}"
+                              CellStyle="{DynamicResource DataGridCellStyle}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                            <DataGridTextColumn Header="ФИО" Binding="{Binding FullName}" Width="*"/>
+                            <DataGridTextColumn Header="Дата рождения" Binding="{Binding BirthDate, StringFormat={}{0:dd.MM.yyyy}}" Width="100"/>
+                            <DataGridTextColumn Header="Полис ОМС" Binding="{Binding OmsPolicy}" Width="120"/>
+                            <DataGridTextColumn Header="Телефон" Binding="{Binding Phone}" Width="120"/>
+                            <DataGridTextColumn Header="Диагноз" Binding="{Binding Diagnosis}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            
+            <TabItem Header="Врачи">
+                <Grid Margin="10" Background="{DynamicResource WindowBackgroundBrush}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10"
+                Background="{DynamicResource WindowBackgroundBrush}">
+                        <Button Content="Добавить"
+                Background="{DynamicResource ButtonBackgroundBrush}"
+                Foreground="{DynamicResource TextForegroundBrush}"
+                Width="100" Margin="0,0,5,0" Click="BtnAddDoctor_Click"/>
+                        <Button Content="Редактировать"
+                Background="{DynamicResource ButtonBackgroundBrush}"
+                Foreground="{DynamicResource TextForegroundBrush}"
+                Width="100" Margin="0,0,5,0" Click="BtnEditDoctor_Click"/>
+                        <Button Content="Удалить"
+                Background="{DynamicResource ButtonBackgroundBrush}"
+                Foreground="{DynamicResource TextForegroundBrush}"
+                Width="100" Margin="0,0,5,0" Click="BtnDeleteDoctor_Click"/>
+                        <Button Content="Обновить"
+                Background="{DynamicResource ButtonBackgroundBrush}"
+                Foreground="{DynamicResource TextForegroundBrush}"
+                Width="100" Click="BtnRefreshDoctor_Click"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="DgDoctors" 
+                              Grid.Row="1"
+                              AutoGenerateColumns="False"
+                              CanUserAddRows="False"
+                              SelectionMode="Single"
+                              Background="{DynamicResource DataGridBackgroundBrush}"
+                              Foreground="{DynamicResource TextForegroundBrush}"
+                              ColumnHeaderStyle="{DynamicResource DataGridColumnHeaderStyle}"
+                              CellStyle="{DynamicResource DataGridCellStyle}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                            <DataGridTextColumn Header="ФИО врача" Binding="{Binding FullName}" Width="*"/>
+                            <DataGridTextColumn Header="Специализация" Binding="{Binding Specialization}" Width="*"/>
+                            <DataGridTextColumn Header="Кабинет" Binding="{Binding Office}" Width="100"/>
+                            <DataGridTextColumn Header="График приёма" Binding="{Binding Schedule}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
